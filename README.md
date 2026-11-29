@@ -1,5 +1,7 @@
 # Functional NP Query Compression Is Equivalent to P = NP
 
+*Naik and Selman’s Hypothesis B in Lean 4*
+
 [Read the four-page preprint on Zenodo.](https://doi.org/10.5281/zenodo.24570685)
 
 For total functions on binary strings, we prove
@@ -10,18 +12,29 @@ $$
 \mathrm{P} = \mathrm{NP}.
 $$
 
-Naik and Selman asked whether their Hypothesis B implies P = NP. The forward
-direction answers yes. If every polynomial-time function computable with one
-nonadaptive batch of NP queries can also be computed with logarithmically
-many adaptive NP queries, then P = NP. This direction requires only inclusion
-of the batch class in the adaptive class. [Naik and Selman, p. 2](https://cse.buffalo.edu/documents/selman/note.pdf#page=2)
-
 The proof uses affine hulls of verifier witnesses over the binary field.
 Given a polynomial-size list of candidate hulls that includes the true hull
 whenever a witness exists, the search can make progress without identifying
 which candidate is correct. Lean verifies both directions in an explicit
 binary register-machine model. The main theorem is
 `ComplexityImplication.classEquality_iff_pEqualsNP`.
+
+## Longstanding open problems addressed
+
+Naik and Selman asked whether either hypothesis implies P = NP in their
+1996 paper on P-selectivity and adaptive versus nonadaptive NP queries.
+[Naik and Selman, p. 2](https://cse.buffalo.edu/documents/selman/note.pdf#page=2)
+
+- **Hypothesis B** states that every total function computable in polynomial
+  time with one batch of nonadaptive NP queries can also be computed in
+  polynomial time with logarithmically many adaptive NP queries. The forward
+  implication above shows that this inclusion implies P = NP. Conversely,
+  if P = NP, each NP query can be simulated in polynomial time.
+- **Hypothesis A** states that some P-selective set is NP-hard under
+  polynomial-time truth-table reductions. Naik and Selman proved that A
+  implies B, so A also implies P = NP. If P = NP, the singleton `{1}` is
+  P-selective and NP-hard under polynomial-time many-one reductions. Thus A
+  is equivalent to P = NP as a mathematical corollary.
 
 ## Build
 
@@ -112,9 +125,8 @@ argument outside the Lean development.
 ## Research background
 
 The [written verification note](output/pdf/affine-hull-verification.pdf)
-gives the argument and the prior-art assessment. Naik and Selman asked
-whether Hypothesis B implies P = NP. Buhrman, Fortnow, and Torenvliet
-used adaptive transcript enumeration and studied the class equality.
+gives the argument and the prior-art assessment. Buhrman, Fortnow, and
+Torenvliet used adaptive transcript enumeration and studied the class equality.
 Arvind and Torán connected the equality to sparse reductions and
 logarithmic approximability. The distinguishing step here uses a
 polynomial-size list of possible affine hulls to find a witness or cut one
