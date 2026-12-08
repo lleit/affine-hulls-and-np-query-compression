@@ -1,4 +1,4 @@
-# Functional NP Query Compression Is Equivalent to P = NP
+# Functional NP Query Compression Is Equivalent to P&nbsp;=&nbsp;NP
 
 *Naik and Selman’s Hypothesis B in Lean 4*
 
