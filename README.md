@@ -19,22 +19,19 @@ which candidate is correct. Lean verifies both directions in an explicit
 binary register-machine model. The main theorem is
 `ComplexityImplication.classEquality_iff_pEqualsNP`.
 
-## Longstanding open problems addressed
+## The theorem and its immediate corollaries
 
-Naik and Selman asked whether either hypothesis implies P = NP in their
-1996 paper on P-selectivity and adaptive versus nonadaptive NP queries.
-[Naik and Selman, p. 2](https://cse.buffalo.edu/documents/selman/note.pdf#page=2)
+Naik and Selman asked whether Hypothesis A or Hypothesis B implies P = NP. They proved that A implies B. Here we prove that B implies P = NP. Conversely, if P = NP, each NP query can be answered in polynomial time, and even the singleton `{1}` is P-selective and NP-hard under polynomial-time many-one reductions. [Naik and Selman, p. 2](https://cse.buffalo.edu/documents/selman/note.pdf#page=2)
 
-- **Hypothesis B** states that every total function computable in polynomial
-  time with one batch of nonadaptive NP queries can also be computed in
-  polynomial time with logarithmically many adaptive NP queries. The forward
-  implication above shows that this inclusion implies P = NP. Conversely,
-  if P = NP, each NP query can be simulated in polynomial time.
-- **Hypothesis A** states that some P-selective set is NP-hard under
-  polynomial-time truth-table reductions. Naik and Selman proved that A
-  implies B, so A also implies P = NP. If P = NP, the singleton `{1}` is
-  P-selective and NP-hard under polynomial-time many-one reductions. Thus A
-  is equivalent to P = NP as a mathematical corollary.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="implications-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="implications.svg">
+  <img src="implications.svg" alt="Implication diagram. Hypothesis A implies truth-table hardness for a fixed-k approximable set, which implies logarithmic approximability of SAT, which implies Hypothesis B. This work proves that B implies P = NP. P = NP implies both A and polynomial-time Promise-Unique-SAT.">
+</picture>
+
+The first five hypotheses in *Six Hypotheses in Search of a Theorem* are therefore equivalent. Each implies the sixth: SAT is decidable in polynomial time on formulas promised to have at most one satisfying assignment. The truth-table reductions in the figure run in polynomial time. Lean checks the central equivalence in the binary register-machine model. The other implications draw on the cited results. [Buhrman, Fortnow, and Torenvliet, §3](https://lance.fortnow.com/papers/files/six.pdf) · [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
+
+**Sparse sets.** If an NP-complete or coNP-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then P = NP. Arvind and Torán proved that such a reduction implies the query-class equality. The theorem above gives the conclusion. [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
 
 ## Build
 
