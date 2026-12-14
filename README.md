@@ -118,7 +118,11 @@ records the scope, provenance, attribution, and review history.
 
 ## Correspondence with the standard oracle classes
 
-The statement uses the finite register program model in
+The paper's proof works directly with standard oracle Turing machines. The
+correspondence below is needed only to transfer the Lean result to those
+classes.
+
+The Lean statement uses the finite register program model in
 [ComplexityModel/Machine.lean](ComplexityModel/Machine.lean). A program
 has finitely many fixed register addresses. Each register holds a binary
 word, and the instructions read a head bit, remove or prepend a bit,
