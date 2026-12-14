@@ -191,10 +191,11 @@ that form. The decider checks low-rank candidates directly and uses a
 greedy parity mask for the remaining ones. A nonzero mask removes one
 free coordinate and keeps the existence of a witness unchanged.
 
-Ludwig Leitmeir supplied the exploratory discussion and directed
-verification and packaging. ChatGPT contributed the
-exploratory argument, and Codex produced and checked the Lean
-development. The current review record covers machine checks and finite
+Ludwig Leitmeir proposed studying the affine hull (span) of the
+witnesses across a list of candidates, and directed verification and
+packaging. ChatGPT developed the argument from this idea, including the
+search lemma over candidate hulls. Codex produced and checked the Lean
+development and drafted the manuscript. The current review record covers machine checks and finite
 tests. Independent expert assessment remains open.
 
 The code is covered by the [MIT license](LICENSE).
