@@ -76,6 +76,10 @@ The decoded outputs form a polynomial-size list that contains the true
 hull, and the first lemma decides Circuit-SAT. Conversely, if P = NP,
 every query can be answered in polynomial time.
 
+The forward direction assumes compression only for this single total
+function. Any version of Hypothesis B that covers it, whether stated for
+total or partial functions, therefore already implies P = NP.
+
 ## Build
 
 Run `lake build` with Lean 4.35.0, pinned in `lean-toolchain`. The build
