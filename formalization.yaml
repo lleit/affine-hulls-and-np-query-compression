@@ -29,7 +29,7 @@ sources:
       The supplied discussion proposes an affine-hull list-to-search argument.
       The Lean development uses an exact finite register-machine model,
       fixed NP verifiers, and a checked implementation with explicit time
-      bounds. The accompanying research note records the proof and prior art.
+      bounds. The accompanying paper in paper/ gives the proof and discusses prior work.
   - title: A Note on P-selective sets and on Adaptive versus Nonadaptive Queries to NP
     type: paper
     authors: [Ashish V. Naik, Alan L. Selman]
@@ -82,7 +82,7 @@ automation:
 fidelity:
   divergences: >-
     Lean proves the result for the explicit register-machine model. The
-    research note illustrates the oracle using Boolean circuits and padded
+    paper describes the oracle using Boolean circuits and padded
     reduced row echelon bases. The checked machine works on fixed NP
     verifiers and uses the canonical linear normal form with the same kernel
     as the lifted row span.

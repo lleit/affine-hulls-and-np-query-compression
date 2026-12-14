@@ -158,14 +158,14 @@ reversal or an equivalent reordering of the answers costs polynomial
 time. The same simulations, without queries, preserve the polynomial
 time bounds for P and for NP verifiers.
 
-These simulations justify the conventional notation in the research note.
+These simulations justify the conventional notation in the paper.
 The simulations between the register and tape models are a mathematical
 argument outside the Lean development.
 
 ## Research background
 
-The [written verification note](output/pdf/affine-hull-verification.pdf)
-gives the argument and the prior-art assessment. Buhrman, Fortnow, and
+The [paper](paper/main.tex) gives the argument and discusses prior work.
+Buhrman, Fortnow, and
 Torenvliet used adaptive transcript enumeration and studied the class equality.
 Arvind and Torán connected the equality to sparse reductions and
 logarithmic approximability. The distinguishing step here uses a
@@ -175,7 +175,7 @@ unverified. [Naik and Selman](https://cse.buffalo.edu/documents/selman/note.pdf#
 [Buhrman, Fortnow, and Torenvliet](https://ir.cwi.nl/pub/1902) ·
 [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
 
-The note illustrates the batch on Boolean circuits using a padded
+The paper describes the batch on Boolean circuits using a padded
 row-echelon matrix. The Lean construction applies to any fixed NP verifier.
 It recovers the canonical linear normal form whose kernel is the span of
 the lifted witnesses. The maximal feasible rank determines the bits of
@@ -189,5 +189,5 @@ exploratory argument, and Codex produced and checked the Lean
 development. The current review record covers machine checks and finite
 tests. Independent expert assessment remains open.
 
-The code and research note are covered by the [MIT license](LICENSE).
+The code is covered by the [MIT license](LICENSE).
 The paper in [paper/](paper/) is licensed under CC BY 4.0, as on Zenodo.
