@@ -2,7 +2,13 @@
 
 *Naik and Selman’s Hypothesis B in Lean 4*
 
-[Read the four-page preprint on Zenodo.](https://doi.org/10.5281/zenodo.24570685)
+**Paper:** [four-page preprint on Zenodo](https://doi.org/10.5281/zenodo.24570685) ·
+[PDF in this repository](paper/functional-np-query-compression.pdf) ·
+[LaTeX source, readable as plain text](paper/main.tex)
+
+The paper contains the complete proof, a self-contained linear-algebra
+argument over the binary field. The Lean development in this repository is
+an additional machine check of that argument.
 
 For total functions on binary strings, we prove
 
@@ -33,6 +39,43 @@ The first five hypotheses in *Six Hypotheses in Search of a Theorem* are therefo
 
 **Sparse sets.** If an NP-complete or coNP-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then P = NP. Arvind and Torán proved that such a reduction implies the query-class equality. The theorem above gives the conclusion. [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
 
+## Proof in brief
+
+The paper gives the full argument. It has two lemmas.
+
+**Search from a list of hulls.** Suppose a deterministic polynomial-time
+algorithm returns, for each circuit $C$, a list of $K$ affine spaces over
+$\mathbb{F}_2$ that contains the affine hull of the satisfying assignments
+whenever $C$ is satisfiable. Then satisfying assignments can be found in
+deterministic polynomial time. Let $D = \lceil \log_2(K+1) \rceil$ and test
+every point of each candidate of dimension at most $D$. If none satisfies
+$C$, the true hull has dimension greater than $D$. A uniformly random parity
+$z \cdot x$ is constant on a space of dimension $d$ with probability $2^{-d}$,
+so in expectation fewer than one remaining candidate makes it constant.
+Conditional expectations fix a mask $z$ that is nonconstant on every
+remaining candidate. If all solutions had the same parity, so would their
+hull, hence both parities occur among actual solutions. Adding the
+constraint $z \cdot x = 0$ keeps $C$ satisfiable and lowers the dimension of
+the true hull. Recompute the list and repeat for at most $m+1$ rounds,
+where $m$ is the number of inputs. The search never needs to know which
+candidate is the true hull.
+
+**The hull from one parallel batch.** Lift each satisfying assignment $a$ to
+$(a,1)$ and let $W$ be the span of the lifts. Slicing $W$ at last coordinate
+$1$ gives the affine hull. In one batch, ask for each $r$ whether $r$
+satisfying assignments have independent lifts. For each $r$ and each
+matrix entry, also ask whether some such tuple has a $1$ in that entry of
+its reduced row-echelon basis. At the largest feasible $r$ every such tuple
+spans $W$. The answers at that rank therefore spell out the unique echelon
+basis of $W$. This uses $O((m+1)^3)$ NP queries.
+
+**The theorem.** If the hull function can also be computed with $O(\log n)$
+adaptive NP queries, run that machine under a polynomial clock on all
+$2^{O(\log n)}$ possible answer strings. The genuine run is among them.
+The decoded outputs form a polynomial-size list that contains the true
+hull, and the first lemma decides Circuit-SAT. Conversely, if P = NP,
+every query can be answered in polynomial time.
+
 ## Build
 
 Run `lake build` with Lean 4.35.0, pinned in `lean-toolchain`. The build
@@ -43,8 +86,8 @@ For Palomar verification, run `lake comparator` from a clean checkout
 on Linux with Bubblewrap. [Challenge.lean](Challenge.lean) states the two
 results using only Lean core. [Solution.lean](Solution.lean) exposes the
 proved declarations selected by [comparator.json](comparator.json). The
-two proof placeholders in the Challenge mark the statements Comparator
-checks against the Solution. [formalization.yaml](formalization.yaml)
+two `sorry` proofs in the Challenge are intentional. They are the placeholders
+Comparator checks against the proved declarations in the Solution. [formalization.yaml](formalization.yaml)
 records the scope, provenance, attribution, and review history.
 
 ## What Lean checks
@@ -147,3 +190,4 @@ development. The current review record covers machine checks and finite
 tests. Independent expert assessment remains open.
 
 The code and research note are covered by the [MIT license](LICENSE).
+The paper in [paper/](paper/) is licensed under CC BY 4.0, as on Zenodo.
