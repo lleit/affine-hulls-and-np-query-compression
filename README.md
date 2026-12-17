@@ -90,6 +90,21 @@ The forward direction assumes compression only for this single total
 function. Any version of Hypothesis B that covers it, whether stated for
 total or partial functions, therefore already implies P = NP.
 
+**A variant with the linear span.** The ordinary span of the satisfying
+assignments also works, without the lift. Choose the mask as above, so that
+$z \cdot x$ is not identically zero on any large candidate. Some solution
+then has $z \cdot x = 1$, since otherwise the parity would vanish on their
+whole span. Unlike in the affine version, only this side is guaranteed to
+keep a solution. Cutting at $z \cdot x = 1$ need not shrink the span. In the
+affine version the hull itself shows both that the cut is safe and that it
+makes progress, because the hull shrinks. Here the span only shows that the
+cut is safe, and progress comes from shrinking the surrounding space
+instead: solve the equation for one variable and substitute it into $C$,
+leaving one input fewer. After at most $m$ rounds no inputs remain. The Lean
+search for the affine version also counts progress this way, by eliminating
+a coordinate per cut. The span variant itself is not part of the paper or
+the Lean development.
+
 ## Build
 
 Run `lake build` with Lean 4.35.0, pinned in `lean-toolchain`. The build
