@@ -18,6 +18,15 @@ $$
 \mathrm{P} = \mathrm{NP}.
 $$
 
+In words, parallel NP queries can be replaced by logarithmically many
+adaptive NP queries exactly when P = NP. Consequently, the first five
+hypotheses of Buhrman, Fortnow and Torenvliet's *Six Hypotheses in Search
+of a Theorem* (CCC 1997) are all equivalent to P = NP. Besides P = NP and
+the equality above, they are: SAT is truth-table reducible to a
+P-selective set (Naik and Selman's Hypothesis A), SAT is truth-table
+reducible to a k-approximable set, and SAT is O(log n)-approximable, also
+called O(log n)-membership comparable.
+
 The proof uses affine hulls of verifier witnesses over the binary field.
 Given a polynomial-size list of candidate hulls that includes the true hull
 whenever a witness exists, the search can make progress without identifying
@@ -35,7 +44,7 @@ Naik and Selman asked whether Hypothesis A or Hypothesis B implies P = NP. They 
   <img src="implications.svg" alt="Implication diagram. Hypothesis A implies truth-table hardness for a fixed-k approximable set, which implies logarithmic approximability of SAT, which implies Hypothesis B. This work proves that B implies P = NP. P = NP implies both A and polynomial-time Promise-Unique-SAT.">
 </picture>
 
-The first five hypotheses in *Six Hypotheses in Search of a Theorem* are therefore equivalent. Each implies the sixth: SAT is decidable in polynomial time on formulas promised to have at most one satisfying assignment. The truth-table reductions in the figure run in polynomial time. Lean checks the central equivalence in the binary register-machine model. The other implications draw on the cited results. [Buhrman, Fortnow, and Torenvliet, §3](https://lance.fortnow.com/papers/files/six.pdf) · [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
+The diagram shows why the first five hypotheses in *Six Hypotheses in Search of a Theorem* are equivalent. Each implies the sixth: SAT is decidable in polynomial time on formulas promised to have at most one satisfying assignment. The truth-table reductions in the figure run in polynomial time. Lean checks the central equivalence in the binary register-machine model. The other implications draw on the cited results. [Buhrman, Fortnow, and Torenvliet, §3](https://lance.fortnow.com/papers/files/six.pdf) · [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
 
 **Sparse sets.** If an NP-complete or coNP-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then P = NP. Arvind and Torán proved that such a reduction implies the query-class equality. The theorem above gives the conclusion. [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
 
