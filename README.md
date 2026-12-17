@@ -4,7 +4,8 @@
 
 **Paper:** [four-page preprint on Zenodo](https://doi.org/10.5281/zenodo.24570685) ·
 [PDF in this repository](paper/functional-np-query-compression.pdf) ·
-[LaTeX source, readable as plain text](paper/main.tex)
+[LaTeX source, readable as plain text](paper/main.tex) ·
+[summary page](https://lleit.github.io/affine-hulls-and-np-query-compression/)
 
 The paper contains the complete proof, a self-contained linear-algebra
 argument over the binary field. The Lean development in this repository is
