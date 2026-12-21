@@ -2,7 +2,8 @@
 
 *Naik and Selman’s Hypothesis B in Lean 4*
 
-**Paper:** [four-page preprint on Zenodo](https://doi.org/10.5281/zenodo.24570685) ·
+**Paper:** [preprint on Zenodo (v2, 21 Dec 2026)](https://doi.org/10.5281/zenodo.25503603) ·
+[v1 (26 Nov 2026)](https://doi.org/10.5281/zenodo.24570685) ·
 [PDF in this repository](paper/functional-np-query-compression.pdf) ·
 [LaTeX source, readable as plain text](paper/main.tex) ·
 [summary page](https://lleit.github.io/affine-hulls-and-np-query-compression/)
@@ -45,9 +46,9 @@ Naik and Selman asked whether Hypothesis A or Hypothesis B implies P = NP. They 
   <img src="implications.svg" alt="Implication diagram. Hypothesis A implies truth-table hardness for a fixed-k approximable set, which implies logarithmic approximability of SAT, which implies Hypothesis B. This work proves that B implies P = NP. P = NP implies both A and polynomial-time Promise-Unique-SAT.">
 </picture>
 
-The diagram shows why the first five hypotheses in *Six Hypotheses in Search of a Theorem* are equivalent. Each implies the sixth: SAT is decidable in polynomial time on formulas promised to have at most one satisfying assignment. The truth-table reductions in the figure run in polynomial time. Lean checks the central equivalence in the binary register-machine model. The other implications draw on the cited results. [Buhrman, Fortnow, and Torenvliet, §3](https://lance.fortnow.com/papers/files/six.pdf) · [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
+The diagram shows why the first five hypotheses in *Six Hypotheses in Search of a Theorem* are equivalent. Each implies the sixth: SAT is decidable in polynomial time on formulas promised to have at most one satisfying assignment. The truth-table reductions in the figure run in polynomial time. Lean checks the central equivalence in the binary register-machine model. The other implications draw on the cited results. [Buhrman, Fortnow, and Torenvliet, §3](https://lance.fortnow.com/papers/files/six.pdf) · [Arvind and Torán](https://doi.org/10.1016/S0020-0190(99)00008-3)
 
-**Sparse sets.** If an NP-complete or coNP-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then P = NP. Arvind and Torán proved that such a reduction implies the query-class equality. The theorem above gives the conclusion. This settles open problem 6 of *Six Hypotheses*, §8. [Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
+**Sparse sets.** If an NP-complete or coNP-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then P = NP. Arvind and Torán proved that such a reduction implies the query-class equality. The theorem above gives the conclusion. This settles open problem 6 of *Six Hypotheses*, §8. [Arvind and Torán](https://doi.org/10.1016/S0020-0190(99)00008-3)
 
 **Two more open problems from *Six Hypotheses*.** Problem 3 asks whether P = NP follows if functions computable with ω(log n) nonadaptive NP queries can also be computed with O(log n) adaptive ones. It does. Running the adaptive machine on all its possible answer strings yields polynomially many candidate answer vectors. Padding the queries with known satisfiable formulas then makes SAT O(log n)-approximable, which gives P = NP by the theorem above. Problem 4 asks whether P = NP follows if some Σ₂ᵖ-complete set is O(log n)-approximable. It does, because such a set is NP-hard, so SAT reduces to it by a polynomial-time many-one reduction, and approximability survives such reductions. Of the six hypotheses, only the sixth, Unique-SAT in P, is not known to imply P = NP. Beigel, Buhrman and Fortnow gave an oracle relative to which it holds while P ≠ NP. [Buhrman, Fortnow, and Torenvliet, §8](https://lance.fortnow.com/papers/files/six.pdf#page=8)
 
@@ -208,7 +209,7 @@ polynomial-size list of possible affine hulls to find a witness or cut one
 coordinate while preserving satisfiability. Publication priority remains
 unverified. [Naik and Selman](https://cse.buffalo.edu/documents/selman/note.pdf#page=2) ·
 [Buhrman, Fortnow, and Torenvliet](https://ir.cwi.nl/pub/1902) ·
-[Arvind and Torán](https://eccc.weizmann.ac.il/report/1998/027/)
+[Arvind and Torán](https://doi.org/10.1016/S0020-0190(99)00008-3)
 
 The paper describes the batch on Boolean circuits using a padded
 row-echelon matrix. The Lean construction applies to any fixed NP verifier.
@@ -223,9 +224,9 @@ verification note, *An affine-hull route from compressed NP queries to
 P = NP*, was removed from `main` when the paper was added to the
 repository, and remains archived at the pinned release commit
 [`e85f6bc`](https://github.com/lleit/affine-hulls-and-np-query-compression/blob/e85f6bc8df28ed8a215849c0966d8c4f394d3de8/output/pdf/affine-hull-verification.pdf)
-(linked from reference 6 of the paper). Its Section 3 sketches an
+(linked from reference 7 of the paper). Its Section 3 sketches an
 unformalized argument from linear threshold reductions
-($\mathrm{SAT} \le_m^p \mathrm{LT}_1$) to P = NP via Forster's sign-rank
+($`\mathrm{SAT} \le_m^p \mathrm{LT}_1`$) to P = NP via Forster's sign-rank
 bound and linear programming; that argument is not part of the paper or
 the Lean development, and is now expanded into a standalone companion
 preprint ([Zenodo](https://doi.org/10.5281/zenodo.25502284) ·

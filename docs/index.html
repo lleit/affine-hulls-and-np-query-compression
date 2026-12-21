@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Functional NP Query Compression Is Equivalent to P = NP</title>
-<meta name="description" content="Proof that FP^NP_|| = FP^NP[O(log n)] (Naik and Selman's Hypothesis B) is equivalent to P = NP. Consequently the first five hypotheses of Buhrman, Fortnow and Torenvliet's Six Hypotheses in Search of a Theorem are equivalent to P = NP. Leitmeir, November 26, 2026.">
+<meta name="description" content="Proof that FP^NP_|| = FP^NP[O(log n)] (Naik and Selman's Hypothesis B) is equivalent to P = NP. Consequently the first five hypotheses of Buhrman, Fortnow, and Torenvliet's Six Hypotheses in Search of a Theorem are equivalent to P = NP and Open Problems 3, 4 (Sigma_2^p case), and 6 of Section 8 are settled. Leitmeir, v2 (21 December 2026; v1: 26 November 2026).">
 <link rel="canonical" href="https://lleit.github.io/affine-hulls-and-np-query-compression/">
 
 <!-- Bibliographic tags read by Google Scholar -->
 <meta name="citation_title" content="Functional NP Query Compression Is Equivalent to P = NP">
 <meta name="citation_author" content="Leitmeir, Ludwig">
 <meta name="citation_publication_date" content="2026/11/26">
-<meta name="citation_doi" content="10.5281/zenodo.24570685">
+<meta name="citation_doi" content="10.5281/zenodo.25503603">
 <meta name="citation_publisher" content="Zenodo">
 <meta name="citation_pdf_url" content="https://lleit.github.io/affine-hulls-and-np-query-compression/functional-np-query-compression.pdf">
 
@@ -22,15 +22,18 @@
   "headline": "Functional NP Query Compression Is Equivalent to P = NP",
   "author": {"@type": "Person", "name": "Ludwig Leitmeir"},
   "datePublished": "2026-11-26",
-  "identifier": "https://doi.org/10.5281/zenodo.24570685",
-  "sameAs": ["https://doi.org/10.5281/zenodo.24570685", "https://github.com/lleit/affine-hulls-and-np-query-compression"],
+  "dateModified": "2026-12-21",
+  "version": "2",
+  "identifier": "https://doi.org/10.5281/zenodo.25503603",
+  "sameAs": ["https://doi.org/10.5281/zenodo.25503603", "https://doi.org/10.5281/zenodo.24570684", "https://github.com/lleit/affine-hulls-and-np-query-compression"],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "keywords": "P versus NP, Six Hypotheses in Search of a Theorem, Naik and Selman Hypothesis B, Hypothesis A, parallel NP queries, bounded queries, membership comparable, approximable sets, P-selective sets, truth-table reductions, affine hulls, Lean 4",
   "about": "Equivalence of FP^NP_|| = FP^NP[O(log n)] and P = NP",
   "citation": [
-    {"@type": "ScholarlyArticle", "name": "Six Hypotheses in Search of a Theorem", "identifier": "https://doi.org/10.1109/ccc.1997.612295"},
-    {"@type": "ScholarlyArticle", "name": "A note on p-selective sets and on adaptive versus nonadaptive queries to NP", "identifier": "https://doi.org/10.1109/ccc.1996.507684"},
-    {"@type": "ScholarlyArticle", "name": "Sparse Sets, Approximable Sets, and Parallel Queries to NP", "identifier": "https://doi.org/10.1007/3-540-49116-3_26"}
+    {"@type": "ScholarlyArticle", "name": "Six Hypotheses in Search of a Theorem", "identifier": "https://doi.org/10.1109/CCC.1997.612295"},
+    {"@type": "ScholarlyArticle", "name": "A note on p-selective sets and on adaptive versus nonadaptive queries to NP", "identifier": "https://doi.org/10.1109/CCC.1996.507684"},
+    {"@type": "ScholarlyArticle", "name": "Sparse Sets, Approximable Sets, and Parallel Queries to NP", "identifier": "https://doi.org/10.1016/S0020-0190(99)00008-3"},
+    {"@type": "ScholarlyArticle", "name": "Linear Threshold and Majority-Sparse Reductions for SAT Imply P = NP", "identifier": "https://doi.org/10.5281/zenodo.25502284"}
   ]
 }
 </script>
@@ -76,14 +79,16 @@
 <main>
 
 <h1>Functional NP Query Compression Is Equivalent to P&nbsp;=&nbsp;NP</h1>
-<p class="byline">Ludwig Leitmeir · preprint, November 26, 2026 ·
-DOI <a href="https://doi.org/10.5281/zenodo.24570685">10.5281/zenodo.24570685</a></p>
+<p class="byline">Ludwig Leitmeir · preprint, v2 (21 December 2026; v1: 26 November 2026) ·
+DOI <a href="https://doi.org/10.5281/zenodo.25503603">10.5281/zenodo.25503603</a>
+(all versions: <a href="https://doi.org/10.5281/zenodo.24570684">10.5281/zenodo.24570684</a>)</p>
 
 <p class="links">
-  <a href="https://doi.org/10.5281/zenodo.24570685">Paper on Zenodo</a>
-  <a href="functional-np-query-compression.pdf">PDF (4 pages)</a>
+  <a href="https://doi.org/10.5281/zenodo.25503603">Paper on Zenodo (v2)</a>
+  <a href="functional-np-query-compression.pdf">PDF (6 pages)</a>
   <a href="https://github.com/lleit/affine-hulls-and-np-query-compression">Lean 4 formalization</a>
   <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000052&amp;version=2">Palomar entry</a>
+  <a href="https://doi.org/10.5281/zenodo.25502284">Companion threshold paper</a>
 </p>
 
 <div class="theorem">
@@ -112,9 +117,9 @@ DOI <a href="https://doi.org/10.5281/zenodo.24570685">10.5281/zenodo.24570685</a
   it implies P = NP is open.</dd>
 
   <dt>Which open problems from <em>Six Hypotheses</em> does this settle?</dt>
-  <dd>Together with Arvind and Torán's results, it settles problems 3, 4 and 6
-  of §8, as well as problem 1 for hypotheses 1 to 5. The open problems that
-  remain are the ones involving the sixth hypothesis, Unique-SAT in P.</dd>
+  <dd>Together with Arvind and Torán's results, it settles problems 3, 4 (&Sigma;<sub>2</sub><sup>p</sup> case), and 6
+  of &sect;8, as well as problem 1 for hypotheses 1 to 5. The open problems that
+  remain are the ones involving the sixth hypothesis, Unique-SAT in P (and the PSPACE case of problem 4).</dd>
 
   <dt>Is SAT being O(log n)-membership comparable equivalent to P = NP?</dt>
   <dd>Yes. Arvind and Torán proved that O(log n)-approximability of SAT (also
@@ -153,9 +158,13 @@ simulating each query in polynomial time. The main lemma converts a
 polynomial-size list of candidate affine hulls of the satisfying assignments of
 a circuit into a deterministic witness search. At each restriction the search
 obtains a fresh list. A parity that varies on every large candidate permits a
-restriction preserving satisfiability without identifying the correct hull. A
-Lean formalization verifies both directions in a binary register-machine
-model.</p>
+restriction preserving satisfiability without identifying the correct hull.
+Together with known reductions of Naik and Selman, Buhrman, Fortnow, and
+Torenvliet, and Arvind and Torán, this makes the first five hypotheses of
+<em>Six Hypotheses in Search of a Theorem</em> equivalent to P = NP and settles
+Open Problems 3, 4 (&Sigma;<sub>2</sub><sup>p</sup> case), and 6 from Section 8
+of that paper. A Lean 4 formalization verifies both directions of the main
+equivalence in a binary register-machine model.</p>
 
 <h2>Proof idea</h2>
 <p><strong>One parallel batch computes the affine hull.</strong> Lift each
@@ -181,40 +190,50 @@ candidate is the true hull.</p>
 <h2>Status</h2>
 <p>This is a preprint and has not been peer reviewed. The paper's proof is
 self-contained linear algebra over the binary field. The Lean 4 development is
-a supplementary machine check of both directions in an explicit binary
+a supplementary machine check of both directions of Theorem 1 in an explicit binary
 register-machine model, registered as Palomar entry
-PALOMAR-2026-11-26-000052. The correspondence between that model and standard
-oracle Turing machines is argued in the repository README, outside Lean.</p>
+PALOMAR-2026-11-26-000052. The register&ndash;tape correspondence, the corollaries
+in Section 4, and the companion threshold paper
+(<a href="https://doi.org/10.5281/zenodo.25502284">doi:10.5281/zenodo.25502284</a>)
+are outside Lean. Version 2 (21 December 2026) adds Corollaries 4 and 5 and the
+related-work discussion while leaving Theorem 1 and Lemmas 2&ndash;3 unchanged
+from version 1 (26 November 2026,
+<a href="https://doi.org/10.5281/zenodo.24570685">doi:10.5281/zenodo.24570685</a>).</p>
 <p><strong>Contributions and AI assistance.</strong> Ludwig Leitmeir proposed
-studying the affine hull of the witnesses and directed verification and
-publication. ChatGPT developed the mathematical argument, including the
-candidate-hull search. Codex produced and checked the Lean development and
-drafted the manuscript. Independent expert assessment remains open.</p>
+studying the affine hull of the witnesses across candidate lists, directed
+verification and publication, and takes responsibility for the manuscript.
+Generative AI systems assisted substantially with developing the mathematical
+argument (including the candidate-hull search), producing and checking the
+Lean 4 formalization, and drafting the manuscript (detailed tool provenance is
+recorded in the repository's <code>formalization.yaml</code>).</p>
 
 <h2>Cite</h2>
 <pre>@misc{leitmeir2026query,
   author    = {Leitmeir, Ludwig},
   title     = {Functional {NP} Query Compression Is Equivalent to {P} = {NP}},
   year      = {2026},
-  month     = nov,
+  month     = dec,
+  note      = {Version 2 (v1: 26 November 2026)},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24570685}
+  doi       = {10.5281/zenodo.25503603}
 }</pre>
 
 <h2>References</h2>
 <ol class="refs">
   <li>A. V. Naik and A. L. Selman. A note on p-selective sets and on adaptive
-  versus nonadaptive queries to NP. CCC 1996.
-  <a href="https://doi.org/10.1109/ccc.1996.507684">doi:10.1109/ccc.1996.507684</a> ·
+  versus nonadaptive queries to NP. CCC 1996, pp. 224&ndash;232.
+  <a href="https://doi.org/10.1109/CCC.1996.507684">doi:10.1109/CCC.1996.507684</a> ·
   <a href="https://cse.buffalo.edu/documents/selman/note.pdf">PDF</a></li>
-  <li>H. Buhrman, L. Fortnow and L. Torenvliet. Six hypotheses in search of a
-  theorem. CCC 1997.
-  <a href="https://doi.org/10.1109/ccc.1997.612295">doi:10.1109/ccc.1997.612295</a> ·
+  <li>H. Buhrman, L. Fortnow, and L. Torenvliet. Six hypotheses in search of a
+  theorem. CCC 1997, pp. 2&ndash;12.
+  <a href="https://doi.org/10.1109/CCC.1997.612295">doi:10.1109/CCC.1997.612295</a> ·
   <a href="https://ir.cwi.nl/pub/1902/1902D.pdf">PDF</a></li>
   <li>V. Arvind and J. Torán. Sparse sets, approximable sets, and parallel
-  queries to NP. STACS 1999.
-  <a href="https://doi.org/10.1007/3-540-49116-3_26">doi:10.1007/3-540-49116-3_26</a> ·
-  <a href="https://eccc.weizmann.ac.il/report/1998/027/">ECCC TR98-027</a></li>
+  queries to NP. <em>Information Processing Letters</em> 69(4), 181&ndash;188, 1999.
+  <a href="https://doi.org/10.1016/S0020-0190(99)00008-3">doi:10.1016/S0020-0190(99)00008-3</a></li>
+  <li>L. Leitmeir. Linear threshold and majority-sparse reductions for SAT imply
+  P = NP. Zenodo preprint, 21 December 2026.
+  <a href="https://doi.org/10.5281/zenodo.25502284">doi:10.5281/zenodo.25502284</a></li>
 </ol>
 
 </main>

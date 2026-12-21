@@ -1,41 +1,48 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[letterpaper,margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Functional NP Query Compression Is Equivalent to P = NP},pdfauthor={Ludwig Leitmeir}}
+\hypersetup{
+  pdftitle={Functional NP Query Compression Is Equivalent to P = NP},
+  pdfauthor={Ludwig Leitmeir}
+}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\NP}{\mathsf{NP}}
 \newcommand{\PP}{\mathsf{P}}
 \newcommand{\FP}{\mathsf{FP}}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\LT}{\mathsf{LT}_1}
 \newcommand{\batch}{\FP_{\parallel}^{\NP}}
 \newcommand{\adapt}{\FP^{\NP[O(\log n)]}}
 \newcommand{\F}{\mathbb F_2}
 \DeclareMathOperator{\aff}{aff}
 \DeclareMathOperator{\Span}{span}
-\title{Functional NP Query Compression\\Is Equivalent to P = NP}
+\title{Functional NP Query Compression\\Is Equivalent to $\PP = \NP$}
 \author{Ludwig Leitmeir}
-\date{November 26, 2026}
+\date{21~December~2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Naik and Selman asked whether their Hypothesis B implies P = NP. We prove that if every total string function computable in polynomial time with one batch of nonadaptive NP queries is also computable in polynomial time with logarithmically many adaptive NP queries, then P = NP. The converse follows by simulating each query in polynomial time. The main lemma converts a polynomial-size list of candidate affine hulls of the satisfying assignments of a circuit into a deterministic witness search. At each restriction the search obtains a fresh list. A parity that varies on every large candidate permits a restriction preserving satisfiability without identifying the correct hull. A Lean formalization verifies both directions in a binary register-machine model.
+Naik and Selman asked whether their Hypothesis~B implies $\PP = \NP$. We prove that if every total string function computable in polynomial time with one batch of nonadaptive $\NP$ queries is also computable in polynomial time with logarithmically many adaptive $\NP$ queries, then $\PP = \NP$. The converse follows by simulating each query in polynomial time. The main lemma converts a polynomial-size list of candidate affine hulls of the satisfying assignments of a circuit into a deterministic witness search. At each restriction the search obtains a fresh list. A parity that varies on every large candidate permits a restriction preserving satisfiability without identifying the correct hull. Together with known reductions of Naik and Selman, Buhrman, Fortnow, and Torenvliet, and Arvind and Tor\'an, this makes the first five hypotheses of \emph{Six Hypotheses in Search of a Theorem} equivalent to $\PP = \NP$ and settles Open Problems~3, 4 ($\Sigma_2^p$ case), and~6 from Section~8 of that paper. A Lean~4 formalization verifies both directions of the main equivalence in a binary register-machine model.
 \end{abstract}
 
 \section{The query classes}
-Consider a deterministic polynomial-time transducer on binary strings with access to one fixed language in $\NP$. In $\batch$ the transducer prepares a polynomial-size list of queries before receiving any answers, then computes its output from the input and answer bits. In $\adapt$ it may choose each query after seeing preceding answers, with at most $O(\log(n+2))$ queries on inputs of length $n$. In both definitions the output is a word and the function is total. Each machine, its oracle language and its bounds are fixed across inputs.
+Consider a deterministic polynomial-time transducer on binary strings with access to one fixed language in $\NP$. In $\batch$ the transducer prepares a polynomial-size list of queries before receiving any answers, then computes its output from the input and answer bits. In $\adapt$ it may choose each query after seeing preceding answers, with at most $O(\log(n+2))$ queries on inputs of length $n$. In both definitions the output is a word and the function is total. Each machine, its oracle language, and its bounds are fixed across inputs.
 
 \begin{theorem}\label{main}
 If $\batch\subseteq\adapt$, then $\PP=\NP$. Consequently,
 \[
-                 \batch=\adapt \quad\Longleftrightarrow\quad \PP=\NP .
+  \batch=\adapt \quad\Longleftrightarrow\quad \PP=\NP .
 \]
 \end{theorem}
 
-Naik and Selman posed the forward implication as a question about Hypothesis~B \cite[Definition~2 and Section~4]{ns}. The proof below needs its compression assumption only for a single total function, the canonical span matrix of a circuit. Buhrman, Fortnow and Torenvliet studied the class equality and proved the collapse under the additional assumption $\NP=\mathsf{coNP}$ \cite[Corollary~5.7]{bft}. They also described transcript enumeration, attributing their Lemma~2.9 to Beigel. Their Theorem~3.5, credited to Beigel and Toda, illustrates the unique-witness case. Parallel queries recover the bits of a unique satisfying assignment, and replay produces a short list that can be tested directly. With several witnesses the individual bits can come from different assignments. Our search instead recovers candidates for their common affine hull.
+Naik and Selman posed the forward implication as a question about Hypothesis~B~\cite[Section~1, Definition~2, and Section~4]{ns}. The proof below needs its compression assumption only for a single total function, the canonical span matrix of a circuit. Buhrman, Fortnow, and Torenvliet studied the class equality and proved the collapse under the additional assumption $\NP=\mathsf{coNP}$~\cite[Corollary~5.7]{bft}. They also described transcript enumeration, attributing their Lemma~2.9 to Beigel. Their Theorem~3.5, credited to Beigel and Toda, illustrates the unique-witness case. Parallel queries recover the bits of a unique satisfying assignment, and replay produces a short list that can be tested directly. With several witnesses the individual bits can come from different assignments. Our search instead recovers candidates for their common affine hull.
 
-There are precedents for both the geometric object and the use of lists. Zanuttini computes an affine envelope in polynomial time when all models are given explicitly \cite[Proposition~6]{z}. Cai and Hemachandra use a list of candidate counts to prune a satisfiability search \cite[Theorem~2.2]{ch}. Here the circuit gives a succinct representation of its models, and the list contains affine spaces. A single parity must preserve progress for whichever candidate is genuine.
+There are precedents for both the geometric object and the use of lists. Zanuttini computes an affine envelope in polynomial time when all models are given explicitly~\cite{z}. Cai and Hemachandra use a list of candidate counts to prune a satisfiability search~\cite[Theorem~2.2]{ch}. Here the circuit gives a succinct representation of its models, and the list contains affine spaces. A single parity must preserve progress for whichever candidate is genuine.
 
 \section{Searching with a list of candidate hulls}
 Let $C$ be a Boolean circuit with $m$ explicit input wires, $S(C)\subseteq\F^m$ its satisfying assignments, and $\aff S(C)$ the smallest affine space containing them when $S(C)$ is nonempty. Represent a nonempty affine space by an offset and a basis for its direction space. Every circuit considered below has an explicit encoding of length at least $m$.
@@ -49,7 +56,7 @@ At each round compute a fresh list for the current circuit. Let $K$ be its lengt
 
 Write the remaining spaces as $a_i+V_i$ and let $d_i=\dim V_i>D$. Reject if none remain. A mask $z\in\F^m$ defines the parity $x\mapsto z\cdot x$. It is constant on $a_i+V_i$ exactly when $z\in V_i^\perp$. For a uniform mask, the expected number of spaces on which the parity is constant is
 \[
-                   \sum_i 2^{-d_i} \leq K\,2^{-(D+1)}<1 .
+  \sum_i 2^{-d_i} \leq K\,2^{-(D+1)}<1 .
 \]
 Construct a suitable mask one bit at a time. For each trial extension of a prefix, count the completions in each $V_i^\perp$ and sum those counts. If $B_i$ has a basis of $V_i$ as rows, substitute the fixed bits into $B_i z=0$. With $u$ free bits, an inconsistent system contributes zero and a consistent system of rank $\rho$ contributes $2^{u-\rho}$. Choose the bit with smaller sum, breaking ties arbitrarily. Both choices have equally many completions, so the conditional expectation never increases. After all bits are fixed it is an integer below one. This takes polynomially many eliminations with counts of at most $m+O(\log(K+1))$ bits.
 
@@ -61,7 +68,7 @@ Use at most $m+1$ list-and-test rounds and report failure on exhaustion. Along a
 \section{Computing and listing the hull}
 Lift each satisfying assignment $a$ to $(a,1)$ and set
 \[
- W(C)=\Span\{(a,1):a\in S(C)\}\ \subseteq\F^{m+1}.
+  W(C)=\Span\{(a,1):a\in S(C)\}\ \subseteq\F^{m+1}.
 \]
 Represent $W(C)$ by the reduced row echelon basis padded with zero rows to a square matrix. This defines a total string function $H$: output the encoded matrix for a valid circuit and a fixed default word for malformed input. For a satisfiable circuit, slicing $W(C)$ at last coordinate one and projecting gives exactly $\aff S(C)$. Indeed the last coordinate of a linear combination of lifts is the sum of its coefficients.
 
@@ -69,7 +76,7 @@ Represent $W(C)$ by the reduced row echelon basis padded with zero rows to a squ
 $H$ belongs to $\batch$.
 \end{lemma}
 \begin{proof}
-For every $1\le r\le m+1$ ask whether $r$ satisfying assignments have linearly independent lifts. For each such $r$ and each entry $(i,j)$ of a padded matrix, also ask whether some such tuple has a one at $(i,j)$ in its padded echelon basis. These questions form one NP language, with a tag identifying the question. A certificate gives the assignments. The verifier evaluates the circuit, checks independence and, for an entry question, computes the reduced basis. All of these operations take polynomial time. The full batch has $O((m+1)^3)$ queries.
+For every $1\le r\le m+1$ ask whether $r$ satisfying assignments have linearly independent lifts. For each such $r$ and each entry $(i,j)$ of a padded matrix, also ask whether some such tuple has a one at $(i,j)$ in its padded echelon basis. These questions form one $\NP$ language, with a tag identifying the question. A certificate gives the assignments. The verifier evaluates the circuit, checks independence, and, for an entry question, computes the reduced basis. All of these operations take polynomial time. The full batch has $O((m+1)^3)$ queries.
 
 If no rank is feasible, output the zero matrix. Otherwise let $r$ be the largest feasible rank. Every witnessing tuple for $r$ spans $W(C)$, since another lift outside its span would extend it. Uniqueness of the reduced basis therefore makes all the entry answers at this rank consistent with the same matrix. Reading them in order produces $H(C)$.
 \end{proof}
@@ -77,39 +84,98 @@ If no rank is feasible, output the zero matrix. Otherwise let $r$ be the largest
 \begin{proof}[Proof of Theorem~\ref{main}]
 Under the inclusion, Lemma~\ref{batchlemma} gives one adaptive transducer for $H$. Fix a polynomial clock $p(n)$ and a query bound $q(n)=k\lceil\log_2(n+2)\rceil+b$ covering its genuine runs. For each of the $2^{q(n)}$ binary answer tapes, simulate the transducer for at most $p(n)$ steps, supplying successive tape bits at queries. Abandon any simulation that overruns either cap. The simulation with the genuine answer prefix terminates with $H(C)$. There are polynomially many simulations, even if some false answers would have led the machine to run longer without the clock. Choosing these bounds for this fixed transducer requires no procedure translating arbitrary batch programs into adaptive ones.
 
-Decode each correctly sized output matrix by taking its row space, imposing last coordinate one and projecting. Gaussian elimination computes an offset and direction basis or detects an empty slice. Discard malformed outputs and empty slices. On every satisfiable circuit the resulting list includes its true affine hull. Lemma~\ref{search} therefore decides Circuit-SAT in deterministic polynomial time. Circuit-SAT is NP-complete, hence $\PP=\NP$.
+Decode each correctly sized output matrix by taking its row space, imposing last coordinate one, and projecting. Gaussian elimination computes an offset and direction basis or detects an empty slice. Discard malformed outputs and empty slices. On every satisfiable circuit the resulting list includes its true affine hull. Lemma~\ref{search} therefore decides Circuit-SAT in deterministic polynomial time. Circuit-SAT is $\NP$-complete, hence $\PP=\NP$.
 
-Conversely, if $\PP=\NP$, replace queries to each fixed NP oracle language by its polynomial-time decider. Query lengths and the number of queries are polynomially bounded, so the simulation has polynomial total cost. Each class then equals ordinary $\FP$, whose machines may make zero queries.
+Conversely, if $\PP=\NP$, replace queries to each fixed $\NP$ oracle language by its polynomial-time decider. Query lengths and the number of queries are polynomially bounded, so the simulation has polynomial total cost. Each class then equals ordinary $\FP$, whose machines may make zero queries.
 \end{proof}
 
-\section{Consequences and formal verification}
-Arvind and Tor\'an proved that logarithmic approximability of SAT is equivalent to the query-class equality, and that disjunctive truth-table reducibility of an NP-complete or coNP-complete set to a sparse set implies that equality \cite{at}. Theorem~\ref{main} thus yields $\PP=\NP$ from either hypothesis. These corollaries use their results as external theorems.
+\newpage
+\section{Consequences, related work, and formal verification}
+\begin{corollary}[Affine-hull enumeration]\label{cor:enum}
+If a deterministic polynomial-time algorithm maps every explicit Boolean circuit $C$ on $m$ inputs to a polynomial-size list of affine spaces in $\F^m$ (represented as in Section~2) containing $\aff S(C)$ whenever $C$ is satisfiable, then $\PP = \NP$. The converse holds trivially.
+\end{corollary}
+\begin{proof}
+The forward implication is immediate from Lemma~\ref{search} and the $\NP$-completeness of Circuit-SAT. Conversely, if $\PP = \NP$, then $H(C)$ is computable in polynomial time by Lemma~\ref{batchlemma}; decoding $H(C)$ by slicing at last coordinate~$1$ and projecting returns $\{\aff S(C)\}$ when $C$ is satisfiable and the empty list otherwise.
+\end{proof}
 
-The accompanying Lean~4 development proves both statements of Theorem~\ref{main} for fixed NP verifiers in a finite binary register-machine model \cite{artifact}. The batch code recovers a canonical linear map with kernel equal to the span of the lifted witnesses. Its kernel determines the same affine slice used above. The proof checks the verifier, its clock, the enumeration of candidate outputs, the search rounds and their polynomial time bounds. Palomar registered the two theorem statements and their checked solutions.
+Corollary~\ref{cor:enum} is the polynomial-list hull analogue of Cai and Hemachandra's constant-list enumerative counting result~\cite[Theorem~2.2]{ch}.
 
-The correspondence with tape machines is an informal simulation. Each register program uses finitely many addresses. In $T$ steps a word grows by at most $T$ bits beyond its initial maximum length, the query stack grows by at most $T$ entries, and call depth is bounded by the fixed program syntax. A tape machine can scan and copy these words with polynomial overhead, issuing all producer queries in one batch or making one oracle call per adaptive query. Conversely two word registers can store the tape segments on either side of each head, with fixed-width symbol codes and the finite control implemented by tests. A head move transfers a bounded number of bits. An adaptive query is submitted directly; a batch can be stacked before postprocessing and its answers reordered in polynomial time. These simulations preserve the query regime as well as polynomial time.
+\begin{corollary}[Consequences for \emph{Six Hypotheses in Search of a Theorem}]\label{cor:bft}
+Theorem~\ref{main} together with~\cite{at,bft,ns} implies the following:
+\begin{enumerate}
+  \item The first five hypotheses of~\cite{bft} are all equivalent to $\PP = \NP$: (i)~$\PP = \NP$; (ii)~$\SAT$ is polynomial-time truth-table reducible to a $\PP$-selective set (Naik and Selman's Hypothesis~A~\cite{ns}; cf.~\cite{fh}); (iii)~$\SAT$ is polynomial-time truth-table reducible to a $k$-approximable set for some constant~$k$; (iv)~$\batch = \adapt$ (Hypothesis~B); and (v)~$\SAT$ is $O(\log n)$-approximable (or $O(\log n)$-membership comparable).
+  \item (\cite[Section~8, Problem~6]{bft}) If an $\NP$-complete or $\mathsf{coNP}$-complete set has a polynomial-time disjunctive truth-table reduction to a sparse set, then $\PP = \NP$.
+  \item (\cite[Section~8, Problem~3]{bft}) If $f(n) = \omega(\log n)$ is polynomially bounded and computable in polynomial time from $1^n$, and $\FP^{\NP}_{f(n)\text{-}\mathrm{tt}} \subseteq \adapt$, then $\PP = \NP$.
+  \item (\cite[Section~8, Problem~4, $\Sigma_2^p$ case]{bft}) If some $\Sigma_2^p$-complete language is $O(\log n)$-approximable, then $\PP = \NP$.
+\end{enumerate}
+\end{corollary}
 
-\paragraph{Contributions and AI assistance.}
-Ludwig Leitmeir supplied the exploratory discussion and directed verification and publication. ChatGPT contributed the exploratory mathematical argument, including the candidate-hull search. Codex produced and checked the Lean development and drafted this manuscript from the research note and formalization. The registered record documents machine verification and automated editorial review. Independent expert assessment of publication priority remains open.
+\begin{proof}
+For~(1) and~(2), the chain $\text{(i)} \Rightarrow \text{(ii)} \Rightarrow \text{(iii)} \Rightarrow \text{(iv)} \Leftrightarrow \text{(v)}$ and the reduction from disjunctive sparse truth-table reductions to~(iv) are established in~\cite{at,bft,ns} (see~\cite[Section~3]{bft}); Theorem~\ref{main} supplies $\text{(iv)} \Rightarrow \text{(i)}$, closing the cycle.
 
-\begin{thebibliography}{9}
+For~(3) (cf.~\cite[Section~3.2]{kadri}), fix a prefix-free binary encoding of finite tuples of formulas with an explicit end-of-tuple marker, ignoring trailing padding after the marker. Define the total function $G$ that on input $x$ parses the encoded tuple preceding the marker (defaulting to the empty tuple on malformed inputs), takes its first $f(|x|)$ formulas---padding with a fixed satisfiable formula if fewer appear---and outputs their $f(|x|)$-bit $\SAT$ characteristic vector. Then $G \in \FP^{\NP}_{f(n)\text{-}\mathrm{tt}} \subseteq \adapt$. Fix a polynomial clock $p(n)$ and an integer query cap $q(n) = c \lceil \log_2(n+2) \rceil + b$ (with integers $c \ge 1$, $b \ge 0$) covering genuine runs of an adaptive transducer for~$G$, and set $C = 2^{c+b}$. Replaying all $2^{q(|x|)}$ binary answer strings under clock $p(|x|)$ and cap $q(|x|)$, and discarding runs that overrun either cap or output a length other than $f(|x|)$, yields in polynomial time a list of at most $2^{q(|x|)} \le C(|x|+2)^c$ candidate $f(|x|)$-bit vectors containing $G(x)$. Set
+\[
+  t(m) \;=\; \lceil (2c+1)\log_2(m+2) \rceil + \lceil \log_2(C+1) \rceil + 1 \;=\; O(\log(m+2)).
+\]
+Given any tuple $(\varphi_1,\dots,\varphi_k)$ with $k \ge t(m)$ and $m = \max_i |\varphi_i|$, consider the first $t(m)$ formulas. For all sufficiently large $m \ge m_0$, the delimited encoding of $(\varphi_1,\dots,\varphi_{t(m)})$ has length $O(m \log m) \le m^2 = N$ and $f(N) \ge t(m)$ since $f(N) = \omega(\log N) = \omega(\log m)$. Pad this encoding with trailing zeros to length~$N$, run the replayed list generator on the padded input, and project each returned vector to its first $t(m)$ coordinates. Since at most $C(m^2+2)^c \le C(m+2)^{2c} < 2^{t(m)}$ vectors are returned, scanning all $2^{t(m)}$ strings in $\mathrm{poly}(m)$ time finds a $t(m)$-bit vector~$v$ absent from the projected list; outputting $(v, 0^{k-t(m)})$ excludes a $k$-bit vector for $(\varphi_1,\dots,\varphi_k)$. For the finitely many values $m < m_0$, decide $\varphi_1$ by brute force in $O(1)$ time and output $(1 - \chi_{\SAT}(\varphi_1), 0^{k-1})$. This gives a deterministic polynomial-time $O(\log n)$-membership comparator for $\SAT$, hence $\PP = \NP$ by item~(1).
+
+For~(4), suppose a $\Sigma_2^p$-complete language $A$ has a polynomial-time comparator on every tuple $(y_1,\dots,y_k)$ with $k \ge c\log_2(\max_i |y_i| + 2) + b$. Since $\SAT \le_m^p A$ via a polynomial-time reduction~$g$, choose a nondecreasing polynomial~$p$ with $|g(\varphi)| \le p(|\varphi|)$ for all~$\varphi$. Given formulas $\varphi_1,\dots,\varphi_k$ with $m = \max_i |\varphi_i|$ and $k \ge c\log_2(p(m)+2) + b = O(\log(m+2))$, running $A$'s comparator on the reduced instances $(g(\varphi_1),\dots,g(\varphi_k))$ excludes a $k$-bit vector for $\SAT$, and item~(1) gives $\PP = \NP$.
+\end{proof}
+
+Of the six hypotheses in~\cite{bft}, only the sixth---deciding Promise-Unique-SAT in $\PP$---is not known to imply $\PP = \NP$; by a relativization of Beigel, Buhrman, and Fortnow~\cite[Theorem~7.1 and Corollary~7.2]{bft}, a relativizing proof of that implication is ruled out.
+
+\paragraph{Related and concurrent work.}
+Section~3 of the archived verification note of 26~November 2026~\cite{artifact} sketched an extension from linear threshold reductions ($\SAT \le_m^p \LT$) to $\PP = \NP$ via Forster's sign-rank bound and linear programming; a self-contained proof (also settling majority truth-table reductions to sparse sets) appears separately in~\cite{leitmeir2026threshold}. Independently, Maksim Korotkov announced the equivalence of Theorem~\ref{main} via a code-based argument at the Kolmogorov Seminar in November~2026 (no written preprint has appeared as of this revision). Kavanagh~\cite{kavanagh} independently proved that logarithmic membership comparability of $\SAT$ implies $\PP = \NP$ by projected-census enumeration (without affine hulls), together with a polylogarithmic extension. Kadri~\cite{kadri} gave an alternative prefix-based proof of Theorem~\ref{main}, a polylogarithmic extension, and an independent proof of the single-threshold implication using fixed small-bias masks.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development proves both statements of Theorem~\ref{main} for fixed $\NP$ verifiers in a finite binary register-machine model~\cite{artifact}. The batch code recovers a canonical linear map with kernel equal to the span of the lifted witnesses. Its kernel determines the same affine slice used above. The proof checks the verifier, its clock, the enumeration of candidate outputs, the search rounds, and their polynomial time bounds. Palomar registered the two theorem statements and their checked solutions.
+
+The correspondence with tape machines is an informal simulation. Each register program uses finitely many addresses. In $T$ steps a word grows by at most $T$ bits beyond its initial maximum length, the query stack grows by at most $T$ entries, and call depth is bounded by the fixed program syntax. A tape machine can scan and copy these words with polynomial overhead, issuing all producer queries in one batch or making one oracle call per adaptive query. Conversely, two word registers can store the tape segments on either side of each head, with fixed-width symbol codes and the finite control implemented by tests. A head move transfers a bounded number of bits. An adaptive query is submitted directly; a batch can be stacked before postprocessing and its answers reordered in polynomial time. These simulations preserve the query regime as well as polynomial time.
+
+\paragraph{Contributions, AI assistance, and verification scope.}
+Ludwig Leitmeir proposed studying the affine hull of the witnesses across candidate lists, directed the verification and publication, and takes responsibility for the manuscript. Generative AI systems assisted substantially with developing the mathematical argument (including the candidate-hull search), producing and checking the Lean~4 formalization, and drafting the manuscript. The Lean~4 development verifies Theorem~\ref{main} in the register-machine model; the register--tape correspondence, the corollaries in Section~4, and the companion threshold paper~\cite{leitmeir2026threshold} are outside Lean. This preprint has not undergone independent peer review. Version~2 (21~December~2026) adds Corollaries~\ref{cor:enum} and~\ref{cor:bft} and the related-work discussion while leaving Theorem~\ref{main} and Lemmas~\ref{search}--\ref{batchlemma} unchanged from version~1 (26~November~2026).
+
+\begin{thebibliography}{10}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{at} V.~Arvind and J.~Tor\'an.
 \href{https://doi.org/10.1016/S0020-0190(99)00008-3}{Sparse sets, approximable sets, and parallel queries to NP}.
-\emph{Information Processing Letters}, 1999.
-\bibitem{bft} H.~Buhrman, L.~Fortnow and L.~Torenvliet.
-\href{https://ir.cwi.nl/pub/1902/1902D.pdf}{Six hypotheses in search of a theorem}.
-IEEE Conference on Computational Complexity, 1997.
+\emph{Information Processing Letters} 69(4), 181--188, 1999.
+
+\bibitem{bft} H.~Buhrman, L.~Fortnow, and L.~Torenvliet.
+\href{https://doi.org/10.1109/CCC.1997.612295}{Six hypotheses in search of a theorem}.
+\emph{Proc.\ 12th Annual IEEE Conference on Computational Complexity (CCC 1997)}, pp.~2--12, 1997.
+
 \bibitem{ch} J.-Y.~Cai and L.~A.~Hemachandra.
 \href{https://engineering.yale.edu/application/files/4917/3714/4940/tr585.pdf}{Enumerative counting is hard}.
 Yale University, Technical Report YALEU/DCS/TR-585, 1988.
+
+\bibitem{fh} P.~Faliszewski and L.~A.~Hemaspaandra.
+\href{https://doi.org/10.1145/1122480.1122495}{Open questions in the theory of semifeasible computation}.
+\emph{ACM SIGACT News} 37(1), 47--65, 2006.
+
+\bibitem{kadri} H.~Kadri.
+\href{https://doi.org/10.5281/zenodo.25231743}{Witness compression and threshold decoding for parallel NP queries}.
+Zenodo preprint, version~1.1, 13~December~2026, \texttt{doi:10.5281/zenodo.25231743}.
+
+\bibitem{kavanagh} J.~W.~E.~Kavanagh.
+\href{https://www.alphaxiv.org/abs/2612.sat-reconstruction-projected-enumeration}{Deterministic SAT reconstruction from logarithmic membership comparability via projected enumeration}.
+Preprint, version~2, 17~December~2026 (version~1, 14~December~2026).
+
+\bibitem{artifact} L.~Leitmeir.
+Functional NP query compression is equivalent to $\PP = \NP$.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000052&version=2}{Palomar record PALOMAR-2026-11-26-000052, version~2}, 26~November~2026.
+\href{https://github.com/lleit/affine-hulls-and-np-query-compression/tree/e85f6bc8df28ed8a215849c0966d8c4f394d3de8}{Lean sources and archived verification note (commit \texttt{e85f6bc})}.
+
+\bibitem{leitmeir2026threshold} L.~Leitmeir.
+\href{https://doi.org/10.5281/zenodo.25502284}{Linear threshold and majority-sparse reductions for SAT imply $\PP = \NP$}.
+Zenodo preprint, 21~December~2026, \texttt{doi:10.5281/zenodo.25502284}.
+
+\bibitem{ns} A.~V.~Naik and A.~L.~Selman.
+\href{https://doi.org/10.1109/CCC.1996.507684}{A note on p-selective sets and on adaptive versus nonadaptive queries to NP}.
+\emph{Proc.\ 11th Annual IEEE Conference on Computational Complexity (CCC 1996)}, pp.~224--232, 1996.
+
 \bibitem{z} B.~Zanuttini.
 \href{https://dblp.org/rec/conf/ecai/Zanuttini02}{Approximating propositional knowledge with affine formulas}.
-European Conference on Artificial Intelligence, pp.~287--291, 2002.
-\bibitem{ns} A.~V.~Naik and A.~L.~Selman.
-\href{https://cse.buffalo.edu/documents/selman/note.pdf}{A note on P-selective sets and on adaptive versus nonadaptive queries to NP}.
-IEEE Conference on Computational Complexity, 1996.
-\bibitem{artifact} L.~Leitmeir. \emph{Functional NP Query Compression Is Equivalent to P = NP}.
-\href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000052&version=2}{Palomar record PALOMAR-2026-11-26-000052, v2}, 2026.
-\href{https://github.com/lleit/affine-hulls-and-np-query-compression/tree/e85f6bc8df28ed8a215849c0966d8c4f394d3de8}{Lean sources and accompanying verification note}.
+\emph{Proc.\ 15th European Conference on Artificial Intelligence (ECAI 2002)}, pp.~287--291, 2002.
 \end{thebibliography}
 \end{document}
