@@ -227,7 +227,9 @@ repository, and remains archived at the pinned release commit
 unformalized argument from linear threshold reductions
 ($\mathrm{SAT} \le_m^p \mathrm{LT}_1$) to P = NP via Forster's sign-rank
 bound and linear programming; that argument is not part of the paper or
-the Lean development, and a standalone write-up is in preparation.
+the Lean development, and is now expanded into a standalone companion
+preprint ([Zenodo](https://doi.org/10.5281/zenodo.25502284) ·
+[GitHub](https://github.com/lleit/threshold-reductions-sat)).
 
 Ludwig Leitmeir proposed studying the affine hull (span) of the
 witnesses across a list of candidates, and directed verification and
