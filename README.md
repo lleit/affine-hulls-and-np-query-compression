@@ -218,6 +218,17 @@ that form. The decider checks low-rank candidates directly and uses a
 greedy parity mask for the remaining ones. A nonzero mask removes one
 free coordinate and keeps the existence of a witness unchanged.
 
+**Archived verification note (26 November 2026).** An earlier
+verification note, *An affine-hull route from compressed NP queries to
+P = NP*, was removed from `main` when the paper was added to the
+repository, and remains archived at the pinned release commit
+[`e85f6bc`](https://github.com/lleit/affine-hulls-and-np-query-compression/blob/e85f6bc8df28ed8a215849c0966d8c4f394d3de8/output/pdf/affine-hull-verification.pdf)
+(linked from reference 6 of the paper). Its Section 3 sketches an
+unformalized argument from linear threshold reductions
+($\mathrm{SAT} \le_m^p \mathrm{LT}_1$) to P = NP via Forster's sign-rank
+bound and linear programming; that argument is not part of the paper or
+the Lean development, and a standalone write-up is in preparation.
+
 Ludwig Leitmeir proposed studying the affine hull (span) of the
 witnesses across a list of candidates, and directed verification and
 packaging. ChatGPT developed the argument from this idea, including the
